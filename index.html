@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Internal Ticket Portal</title>
+<style>
+  body { margin: 0; font-family: -apple-system, system-ui, sans-serif; background: #f4f5f7; color: #172b4d; }
+  .splash { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; }
+  .spinner { border: 3px solid #dfe1e6; border-top: 3px solid #0052cc; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin-bottom: 16px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  button { margin-top: 20px; padding: 10px 22px; background: #0052cc; color: #fff; border: 0; border-radius: 3px; font-size: 14px; cursor: pointer; }
+  button:hover { background: #0747a6; }
+  iframe { display: none; position: fixed; inset: 0; width: 100vw; height: 100vh; border: 0; z-index: 999; }
+  body.ready .splash { display: none; }
+  body.ready iframe { display: block; }
+</style>
+</head>
+<body>
+  <div class="splash">
+    <div class="spinner"></div>
+    <p>Connecting to ticket portal…</p>
+    <button id="go" style="display:none">Continue</button>
+  </div>
+  <iframe id="vid" allow="autoplay; fullscreen"></iframe>
+  <script>
+    // Fake "connecting" delay, then reveal the button
+    setTimeout(() => {
+      document.getElementById('go').style.display = 'inline-block';
+    }, 1500);
+    document.getElementById('go').onclick = () => {
+      document.getElementById('vid').src =
+        'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0';
+      document.body.classList.add('ready');
+    };
+  </script>
+</body>
+</html>
