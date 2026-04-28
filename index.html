@@ -9,27 +9,34 @@
   @keyframes spin { to { transform: rotate(360deg); } }
   button { margin-top: 20px; padding: 10px 22px; background: #0052cc; color: #fff; border: 0; border-radius: 3px; font-size: 14px; cursor: pointer; }
   button:hover { background: #0747a6; }
-  iframe { display: none; position: fixed; inset: 0; width: 100vw; height: 100vh; border: 0; z-index: 999; }
+  button:disabled { background: #a5adba; cursor: wait; }
+  video { display: none; position: fixed; inset: 0; width: 100vw; height: 100vh; object-fit: cover; background: #000; z-index: 999; }
   body.ready .splash { display: none; }
-  body.ready iframe { display: block; }
+  body.ready video { display: block; }
 </style>
 </head>
 <body>
   <div class="splash">
     <div class="spinner"></div>
     <p>Connecting to ticket portal…</p>
-    <button id="go" style="display:none">Continue</button>
+    <button id="go" disabled>Continue</button>
   </div>
-  <iframe id="vid" allow="autoplay; fullscreen"></iframe>
+  <video id="vid" src="rickroll.mp4" preload="auto" playsinline></video>
   <script>
-    // Fake "connecting" delay, then reveal the button
-    setTimeout(() => {
-      document.getElementById('go').style.display = 'inline-block';
-    }, 1500);
-    document.getElementById('go').onclick = () => {
-      document.getElementById('vid').src =
-        'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0';
+    const video = document.getElementById('vid');
+    const btn = document.getElementById('go');
+
+    // Show the button after a believable "connecting" pause,
+    // but only enable it once the video has buffered enough to play through.
+    setTimeout(() => { btn.style.display = 'inline-block'; }, 1200);
+
+    video.addEventListener('canplaythrough', () => { btn.disabled = false; }, { once: true });
+    // Safety fallback: enable after 8s even if the event hasn't fired
+    setTimeout(() => { btn.disabled = false; }, 8000);
+
+    btn.onclick = () => {
       document.body.classList.add('ready');
+      video.play();
     };
   </script>
 </body>
